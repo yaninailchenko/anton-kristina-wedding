@@ -3,7 +3,7 @@ import { config as c } from './config.js';
 const Insta = () => <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>;
 const women = [
   ['/images/women-1.jpg','Black satin'], ['/images/women-2.jpg','Golden evening'],
-  ['/images/women-3.jpg','Midnight blue'], ['/images/women-4.webp','Gold sequins']
+  ['/images/women-3.jpg','Midnight blue'], ['/images/women-4.jpg','Gold sequins']
 ];
 const men = [
   ['/images/men-1.jpg','Classic tuxedo'], ['/images/men-2.jpg','Black tie details'],
