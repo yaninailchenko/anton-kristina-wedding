@@ -1,0 +1,18 @@
+import { config as c } from './config.js';
+
+const Insta = () => <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>;
+const women = [
+  ['/images/women-1.jpg','Black satin'], ['/images/women-2.jpg','Golden evening'],
+  ['/images/women-3.jpg','Midnight blue'], ['/images/women-4.jpg','Gold sequins']
+];
+const men = [
+  ['/images/men-1.jpg','Classic tuxedo'], ['/images/men-2.jpg','Black tie details'],
+  ['/images/men-3.jpg','Midnight blue'], ['/images/men-4.jpg','Evening tailoring']
+];
+function Nav(){return <nav className="nav"><a className="monogram" href="#top">A<span>&</span>K</a><div className="navlinks"><a href="#dress-code">Dress code</a><span>·</span><a href="#women">Women</a><span>·</span><a href="#men">Men</a></div><a className="instagram" href={c.instagramUrl} target="_blank" rel="noreferrer"><Insta/><span>Instagram</span></a></nav>}
+function Hero(){return <header className="hero" id="top"><div className="hero-image"/><div className="hero-shade"/><div className="hero-content"><p className="kicker">{c.couple}</p><h1>Wedding</h1><p className="hero-sub">Invitation</p><div className="hairline"/><p className="date">{c.date}</p><p className="venue">{c.venue}<br/>{c.location}</p><a className="down" href="#dress-code" aria-label="Explore dress code">⌄</a></div></header>}
+function DressCode(){return <section className="dress" id="dress-code"><div className="dress-title"><p className="eyebrow">The evening attire</p><h2>Dress Code</h2><p className="blacktie">Black Tie</p></div><div className="dress-description"><p>We kindly ask our guests to join us<br className="desktop"/> in formal evening attire.</p><span className="fine-line"/><small>Elegant. Timeless. Effortless.</small></div></section>}
+function Palette(){return <section className="palette"><p className="eyebrow">A guide to your look</p><h2>Guest Outfit Palette</h2><div className="swatches"><div className="swatch"><div className="fabric black"/><span>Black</span></div><div className="swatch"><div className="fabric gold"/><span>Gold</span></div><div className="swatch"><div className="fabric blue"/><span>Midnight blue</span></div></div><p className="palette-note">Black, gold &amp; midnight blue — in your own evening interpretation.</p></section>}
+function Lookbook({id,label,title,description,items,pdf,gender}){return <section className={`lookbook ${gender}`} id={id}><div className="lookbook-head"><p className="eyebrow">A curated edit</p><h2>{title}</h2><p>{description}</p><a className="button" href={pdf} target="_blank" rel="noreferrer">Open {label} lookbook <span>↗</span></a></div><div className="gallery">{items.map(([src,caption],i)=><figure key={caption}><img src={src} alt={`${caption} ${gender} black tie inspiration`} loading="lazy"/><figcaption><span>{caption}</span><small>0{i+1}</small></figcaption></figure>)}</div></section>}
+function Footer(){return <footer><div className="footer-mark">A<span>&</span>K</div><p>{c.couple}</p><small>{c.date} <i>·</i> {c.venue}</small></footer>}
+export default function App(){return <><Nav/><main><Hero/><DressCode/><Palette/><Lookbook id="women" label="Women's" title="The Women's Edit" description="Evening silhouettes, refined details, and a little statement glamour." items={women} pdf={c.womenPdf} gender="women"/><Lookbook id="men" label="Men's" title="The Men's Edit" description="Classic Black Tie with a modern, impeccably tailored point of view." items={men} pdf={c.menPdf} gender="men"/></main><Footer/></>}
